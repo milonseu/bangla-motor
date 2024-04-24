@@ -1,0 +1,372 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="MasterPage.master.cs" Inherits="ERP.MasterPage" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="favicon.ico" rel="shortcut icon" type="image/x-icon" />
+    <title><%: Page.Title %> - ERP </title>
+
+    <%--CSS File--%>
+    <link href="Content/bootstrap.min.css" rel="stylesheet" />
+    <link href="Content/bootstrap-grid.min.css" rel="stylesheet" />
+    <link href="Content/bootstrap-reboot.min.css" rel="stylesheet" />
+    <link href="Content/datatables.min.css" rel="stylesheet" />
+    <link href="Content/responsive.bootstrap.min.css" rel="stylesheet" />
+    <link href="Content/select2.min.css" rel="stylesheet" />
+    <link href="Content/font-awesome.min.css" rel="stylesheet" />
+    <link href="Content/style.css" rel="stylesheet" />
+
+    <%--JS File--%>
+    <script src="Scripts/jquery-1.10.0.min.js"></script>
+    <script src="Scripts/chart.min.js"></script>
+    <script src="Scripts/jquery-ui.min.js"></script>
+    <link href="Content/jquery-ui.css" rel="stylesheet" />
+    <%--<script src="Scripts/bootstrap.min.js"></script>--%>
+    <script src="Scripts/bootstrap.bundle.min.js"></script>
+    <script src="Scripts/select2.min.js"></script>
+    <script src="Scripts/jquery.dataTables.min.js"></script>
+    <script src="Scripts/datatables.min.js"></script>
+    <script src="Scripts/dataTables.responsive.min.js"></script>
+    <script src="Scripts/custom.js"></script>
+
+    <%-- Print JS --%>
+    <script src="Scripts/print.min.js"></script>
+    <link href="Content/print.min.css" rel="stylesheet" />
+    <!-- InputMask -->
+    <script src="Assets/moment/moment.min.js"></script>
+    <script src="Assets/inputmask/min/jquery.inputmask.bundle.min.js"></script>
+
+    <!-- DataTables Table with csv,pdf,print -->
+    <script src="Scripts/dataTables.buttons.min.js"></script>
+    <script src="Scripts/buttons.flash.min.js"></script>
+    <script src="Scripts/jszip.min.js"></script>
+    <script src="Scripts/pdfmake.min.js"></script>
+    <script src="Scripts/vfs_fonts.js"></script>
+    <script src="Scripts/buttons.html5.min.js"></script>
+    <script src="Scripts/buttons.print.min.js"></script>
+    <script src="Scripts/buttons.colVis.min.js"></script>
+
+    <!-- CKEDITOR -->
+    <script src="Assets/ckeditor/ckeditor.js"></script>
+
+    <script>
+        $('.hasDatepicker').click(function () {
+            $('.ui-datepicker').css('z-index', $.topZIndex() + 1);
+        });
+        function SetTarget() {
+            document.forms[0].target = "_blank";
+        }
+    </script>
+    <style>
+        .required:after {
+            content: "*";
+            color: red;
+            font-size: 15px;
+        }
+
+        .btn1 {
+            padding: 0px !important;
+            height: 24px;
+            font-size: 15px;
+        }
+
+        html, body {
+            max-width: 100%;
+            /*overflow-x: hidden;*/
+        }
+        /*body{
+            font-family:'Times New Roman';
+        }*/
+
+        input[type=text], input[type=search], input[type=number], input[type=file], input[type=password] {
+            height: 24px;
+        }
+
+        input[type=checkbox], input[type=radio] {
+            margin-right: 5px !important;
+        }
+        /*th{
+            text-align:center !important;
+        }*/
+        .form-control {
+            height: 24px !important;
+            padding: 3px !important;
+        }
+
+        .select2-container .select2-selection--single {
+            height: 24px;
+        }
+
+        .select2-results__option {
+            padding: 1px;
+        }
+
+        .form-group {
+            margin-bottom: 2px !important;
+        }
+
+        textarea.form-control {
+            height: auto !important;
+        }
+
+        div.container {
+            max-width: 1200px
+        }
+        /* For Data Table */
+        div.dataTables_wrapper div.dataTables_filter {
+            text-align: right;
+            margin-top: -20px;
+        }
+
+        .dataTables_filter input[type=search] {
+            height: 25px;
+        }
+
+        table.dataTable thead .sorting:after {
+            opacity: -1;
+        }
+
+        .select2-results {
+            background-color: #c8c3c3;
+            color: black;
+        }
+
+        .select2-container--default .select2-results__option--highlighted[aria-selected] {
+            background-color: red;
+            color: #fff;
+        }
+
+        .select2-container *:focus {
+            outline: none;
+        }
+
+        .jonibtn {
+            padding: 1px;
+        }
+
+        .card-footer {
+            padding: 3px !important;
+        }
+
+        .card-body {
+            padding: .5rem !important;
+        }
+
+        .joniStatus a {
+            background-color: #008CBA;
+            border-radius: 4px;
+            color: white;
+        }
+
+            .joniStatus a:hover {
+                text-decoration: none;
+            }
+
+        .joniStatus1 a {
+            background-color: #f44336;
+            border-radius: 4px;
+            color: white;
+        }
+
+            .joniStatus1 a:hover {
+                text-decoration: none;
+            }
+
+        table td {
+            padding: 0rem !important;
+        }
+
+        table th {
+            padding: 0rem !important;
+            /*text-align: center;*/
+        }
+
+        .card-header {
+            padding: .25rem 1.25rem;
+        }
+
+        .btn1 {
+            padding: 0px !important;
+            height: 28px;
+        }
+
+        .dataTables_scrollBody tfoot > tr {
+            background-color: white !important;
+        }
+    </style>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form runat="server" id="form1" autocomplete="off">
+        <asp:ScriptManager ID="ScriptManager1" runat="server"></asp:ScriptManager>
+        <div class="wrapper">
+            <nav id="sidebar">
+                <div class="sidebar-header" id="operationhide" runat="server">
+                    <a href="DashBoard.aspx">
+                        <h3>Operation</h3>
+                    </a>
+                </div>
+                <asp:Menu ID="Menu1" runat="server"
+                    Font-Names="Verdana" BackColor="#019645"
+                    ForeColor="White">
+                    <StaticMenuStyle BackColor="#019645" CssClass="nav" />
+                    <StaticMenuItemStyle HorizontalPadding="10px" VerticalPadding="2px"
+                        BorderColor="White" BorderStyle="Solid" BorderWidth="1px" />
+                    <StaticHoverStyle BackColor="#00CC66" ForeColor="White" />
+                    <StaticSelectedStyle BackColor="#5D7B9D" />
+                    <DynamicMenuStyle BackColor="#019645" />
+                    <DynamicMenuItemStyle BorderColor="White" BorderStyle="Solid" BorderWidth="1px"
+                        HorizontalPadding="10px" VerticalPadding="4px" />
+                    <DynamicHoverStyle BackColor="#00CC66" ForeColor="White" />
+                    <DynamicSelectedStyle BackColor="#5D7B9D" />
+                </asp:Menu>
+                <asp:Menu ID="Menu2" runat="server"
+                    Font-Names="Verdana" BackColor="#019645"
+                    ForeColor="White">
+                    <StaticMenuStyle BackColor="#019645" CssClass="nav" />
+                    <StaticMenuItemStyle HorizontalPadding="10px" VerticalPadding="2px"
+                        BorderColor="White" BorderStyle="Solid" BorderWidth="1px" />
+                    <StaticHoverStyle BackColor="#00CC66" ForeColor="White" />
+                    <StaticSelectedStyle BackColor="#5D7B9D" />
+                    <DynamicMenuStyle BackColor="#019645" />
+                    <DynamicMenuItemStyle BorderColor="White" BorderStyle="Solid" BorderWidth="1px"
+                        HorizontalPadding="10px" VerticalPadding="4px" />
+                    <DynamicHoverStyle BackColor="#00CC66" ForeColor="White" />
+                    <DynamicSelectedStyle BackColor="#5D7B9D" />
+                </asp:Menu>
+                <div class="sidebar-header" id="inventoryhide" runat="server">
+                    <a href="DashBoard.aspx">
+                        <h3>Inventory</h3>
+                    </a>
+                </div>
+                <asp:Menu ID="Menu3" runat="server"
+                    Font-Names="Verdana" BackColor="#019645"
+                    ForeColor="White">
+                    <StaticMenuStyle BackColor="#019645" CssClass="nav" />
+                    <StaticMenuItemStyle HorizontalPadding="10px" VerticalPadding="2px"
+                        BorderColor="White" BorderStyle="Solid" BorderWidth="1px" />
+                    <StaticHoverStyle BackColor="#00CC66" ForeColor="White" />
+                    <StaticSelectedStyle BackColor="#5D7B9D" />
+                    <DynamicMenuStyle BackColor="#019645" />
+                    <DynamicMenuItemStyle BorderColor="White" BorderStyle="Solid" BorderWidth="1px"
+                        HorizontalPadding="10px" VerticalPadding="4px" />
+                    <DynamicHoverStyle BackColor="#00CC66" ForeColor="White" />
+                    <DynamicSelectedStyle BackColor="#5D7B9D" />
+                </asp:Menu>
+                <asp:Menu ID="Menu4" runat="server"
+                    Font-Names="Verdana" BackColor="#019645"
+                    ForeColor="White">
+                    <StaticMenuStyle BackColor="#019645" CssClass="nav" />
+                    <StaticMenuItemStyle HorizontalPadding="10px" VerticalPadding="2px"
+                        BorderColor="White" BorderStyle="Solid" BorderWidth="1px" />
+                    <StaticHoverStyle BackColor="#00CC66" ForeColor="White" />
+                    <StaticSelectedStyle BackColor="#5D7B9D" />
+                    <DynamicMenuStyle BackColor="#019645" />
+                    <DynamicMenuItemStyle BorderColor="White" BorderStyle="Solid" BorderWidth="1px"
+                        HorizontalPadding="10px" VerticalPadding="4px" />
+                    <DynamicHoverStyle BackColor="#00CC66" ForeColor="White" />
+                    <DynamicSelectedStyle BackColor="#5D7B9D" />
+                </asp:Menu>
+                <div class="sidebar-header" id="accounthide" runat="server">
+                    <a href="DashBoard.aspx">
+                        <h3>Accounts</h3>
+                    </a>
+                </div>
+                <asp:Menu ID="Menu5" runat="server"
+                    Font-Names="Verdana" BackColor="#019645"
+                    ForeColor="White">
+                    <StaticMenuStyle BackColor="#019645" CssClass="nav" />
+                    <StaticMenuItemStyle HorizontalPadding="10px" VerticalPadding="2px"
+                        BorderColor="White" BorderStyle="Solid" BorderWidth="1px" />
+                    <StaticHoverStyle BackColor="#00CC66" ForeColor="White" />
+                    <StaticSelectedStyle BackColor="#5D7B9D" />
+                    <DynamicMenuStyle BackColor="#019645" />
+                    <DynamicMenuItemStyle BorderColor="White" BorderStyle="Solid" BorderWidth="1px"
+                        HorizontalPadding="10px" VerticalPadding="4px" />
+                    <DynamicHoverStyle BackColor="#00CC66" ForeColor="White" />
+                    <DynamicSelectedStyle BackColor="#5D7B9D" />
+                </asp:Menu>
+                <asp:Menu ID="Menu6" runat="server"
+                    Font-Names="Verdana" BackColor="#019645"
+                    ForeColor="White">
+                    <StaticMenuStyle BackColor="#019645" CssClass="nav" />
+                    <StaticMenuItemStyle HorizontalPadding="10px" VerticalPadding="2px"
+                        BorderColor="White" BorderStyle="Solid" BorderWidth="1px" />
+                    <StaticHoverStyle BackColor="#00CC66" ForeColor="White" />
+                    <StaticSelectedStyle BackColor="#5D7B9D" />
+                    <DynamicMenuStyle BackColor="#019645" />
+                    <DynamicMenuItemStyle BorderColor="White" BorderStyle="Solid" BorderWidth="1px"
+                        HorizontalPadding="10px" VerticalPadding="4px" />
+                    <DynamicHoverStyle BackColor="#00CC66" ForeColor="White" />
+                    <DynamicSelectedStyle BackColor="#5D7B9D" />
+                </asp:Menu>
+                <p style="color: white; font-size: 15px">&copy; <a href="https://synergyinterface.com/">Synergy Interface Ltd.</a> 2021</p>
+            </nav>
+            <div id="content">
+                <div class="container-fluid">
+                    <div class="row" style="background-color: #005086; color: white;">
+                        <div class="col-md-1">
+                            <button type="button" id="sidebarCollapse1" class="btn" style="padding: 0px; border-radius: 0rem; color: white"><i class="fa fa-align-justify"></i></button>
+                            <button type="button" id="sidebarCollapse2" class="btn" style="padding: 0px; border-radius: 0rem; color: white"><i class="fa fa-align-justify"></i></button>
+                        </div>
+                        <div class="col-md-2">
+                            <asp:Label ID="Label1" runat="server" Text="Welcome : " Font-Size="15px"></asp:Label>
+                            <asp:Label ID="Label6" runat="server" Text="Label" Font-Size="15px"></asp:Label>
+                        </div>
+                        <div class="col-md-3">
+                            <asp:Label ID="Label5" runat="server" Text="User Name : " Font-Size="15px"></asp:Label>
+                            <asp:Label ID="Label2" runat="server" Text="Label" Font-Size="15px"></asp:Label>
+                        </div>
+                        <div class="col-md-2">
+                            <asp:Label ID="Label7" runat="server" Text="Branch : " Font-Size="15px"></asp:Label>
+                            <asp:Label ID="Label8" runat="server" Text="Label" Font-Size="15px"></asp:Label>
+                        </div>
+                        <div class="col-md-3 col-7">
+                            <asp:Label ID="Label3" runat="server" Text="User Type :" Font-Size="15px"></asp:Label>
+                            <asp:Label ID="Label4" runat="server" Text="Label" Font-Size="15px"></asp:Label>
+                        </div>
+                        <div class="col-md-1 col-5 text-xl-right">
+                            <div class="btn-group">
+                                <button type="button" class="btn btn-danger dropdown-toggle" data-toggle="dropdown" data-display="static" aria-haspopup="true" aria-expanded="false">
+                                    <i class="fa fa-user-circle" aria-hidden="true"></i>
+                                </button>
+                                <div class="dropdown-menu dropdown-menu-lg-right">
+                                    <asp:LinkButton ID="LinkButton1" runat="server" class="dropdown-item" Font-Bold="True" Font-Size="15px" onMouseOver="this.style.color='red'" onMouseOut="this.style.color='black'"
+                                        Font-Names="Calibri" ForeColor="Black" OnClick="LinkButton1_Click" Font-Underline="True">Logout</asp:LinkButton>
+                                    <asp:LinkButton ID="LinkButton2" runat="server" class="dropdown-item" Font-Bold="True" Font-Size="15px" onMouseOver="this.style.color='red'" onMouseOut="this.style.color='black'"
+                                        Font-Names="Calibri" ForeColor="Black" OnClick="LinkButton2_Click" Font-Underline="True">Change Password</asp:LinkButton>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="content-wrapper">
+                    <%--<div class="se-pre-con"></div>--%>
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <asp:Literal ID="Literal1" runat="server"></asp:Literal>
+                            </div>
+                        </div>
+                    </div>
+                    <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                    </asp:ContentPlaceHolder>
+                    <script type="text/javascript">
+                        //$(window).on('load', function () {
+                        //    $(".se-pre-con").fadeOut("slow");
+                        //});
+                        $(function () {
+                            $(".select").select2();
+                        });
+                    </script>
+                </div>
+            </div>
+        </div>
+        <asp:Button ID="Button1" runat="server" Text="Button" />
+    </form>
+</body>
+</html>

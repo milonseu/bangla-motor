@@ -1,0 +1,191 @@
+﻿using CrystalDecisions.CrystalReports.Engine;
+using CrystalDecisions.Shared;
+using DAL;
+using ERP.App_Code;
+using System;
+using System.Data;
+using System.Data.SqlClient;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+
+namespace ERP
+{
+    public partial class VoucherList : System.Web.UI.Page
+    {
+        string strnewrecord = "";
+        DbConnection dbConnection = new DbConnection();
+        BaseClass myBaseClass = new BaseClass();
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            if (Button1.Visible)
+            {
+                Button1.Visible = false;
+                if (Request.Cookies["uid"] == null)
+                {
+                    Response.Redirect("login.aspx");
+                }
+                else
+                {
+                    if (Request.Cookies["utype"].Value == "Super Admin" || Request.Cookies["utype"].Value == "Admin")
+                    {
+                        GetData();
+                        myBaseClass.PopulateDropDownList(dbConnection.GetDataSetWithoutParameter("select id,name from branches where status=1"), DropDownList1, "name", "id");
+                        DropDownList1.Items.FindByText("--Select--").Text = "All";
+                    }
+                    else
+                    {
+                        string path = HttpContext.Current.Request.Url.AbsolutePath;
+                        var lastPart = path.Split('/').Last();
+                        path = "~/" + lastPart;
+                        SqlParameter[] sp =
+                        {
+                            new SqlParameter("@user_id", SqlDbType.NVarChar, 64) { Value = Request.Cookies["uid"].Value },
+                            new SqlParameter("@nurl", SqlDbType.NVarChar, 64) { Value = path }
+                        };
+                        if (dbConnection.IsExistWithParameter("select * from accuserpermissions where user_id=@user_id and nurl=@nurl", sp))
+                        {
+                            GetData();
+                            SqlParameter[] sp147 =
+                            {
+                                new SqlParameter("@id", SqlDbType.BigInt) { Value = Request.Cookies["uid"].Value },
+                            };
+                            myBaseClass.PopulateDropDownList(dbConnection.GetDataSetWithParameter("select t1.id,t1.name from branches t1 join users t2 on t1.id = t2.branch_id where t1.status=1 and t2.id=@id", sp147), DropDownList1, "name", "id");
+                        }
+                        else
+                        {
+                            ScriptManager.RegisterStartupScript(this, this.GetType(), "redirect", "alert('You need to check your mental condition...'); window.location='http://" + Request.Url.Authority + Request.ApplicationPath + "/DashBoard.aspx';", true);
+                        }
+                    }
+                }
+            }
+        }
+        private void GetData()
+        {
+            TextBox1.Text = DateTime.Now.ToString("dd/MM/yyyy");
+            TextBox2.Text = DateTime.Now.ToString("dd/MM/yyyy");
+        }
+
+        protected void Button2_Click(object sender, EventArgs e)
+        {
+            string CompanyName = dbConnection.GetColumnValWithoutParameter("select name from companysetup", "name");
+
+            string BranchName = "Branch: " + DropDownList1.SelectedItem.Text;
+
+            string Info1 = "From: " + TextBox1.Text + " To: " + TextBox2.Text;
+
+            string Info2 = "Voucher List Report";
+            DataTable dt = new DataTable();
+            if (DropDownList1.SelectedItem.Text == "All")
+            {
+                SqlParameter[] spb2_1 =
+                        {
+                            new SqlParameter("@vchdate", SqlDbType.Date) { Value = myBaseClass.getdate(TextBox1.Text) },
+                            new SqlParameter("@vchdate1", SqlDbType.Date) { Value = myBaseClass.getdate(TextBox2.Text) },
+                        };
+                strnewrecord = "";
+                strnewrecord = "select t1.vchno as num3,convert(varchar,t1.vchdate,103) as char2,t2.accno as char3,t2.name as char4,t1.chqno as char5,t1.remarks as char6,t1.debit as num1,t1.credit as num2 from journalpostdetails t1 join chartofaccounts t2 on t1.chartofaccount_id=t2.id where t1.vchdate>=@vchdate and t1.vchdate<=@vchdate1";
+                dt = dbConnection.GetDataTableWithParameter(strnewrecord, spb2_1);
+            }
+            else
+            {
+                SqlParameter[] spb2_2 =
+                        {
+                            new SqlParameter("@branch_id", SqlDbType.BigInt) { Value = DropDownList1.SelectedValue },
+                            new SqlParameter("@vchdate", SqlDbType.Date) { Value = myBaseClass.getdate(TextBox1.Text) },
+                            new SqlParameter("@vchdate1", SqlDbType.Date) { Value = myBaseClass.getdate(TextBox2.Text) },
+                        };
+                strnewrecord = "";
+                strnewrecord = "";
+                strnewrecord = "select t1.vchno as num3,convert(varchar,t1.vchdate,103) as char2,t2.accno as char3,t2.name as char4,t1.chqno as char5,t1.remarks as char6,t1.debit as num1,t1.credit as num2 from journalpostdetails t1 join chartofaccounts t2 on t1.chartofaccount_id=t2.id where t1.vchdate>=@vchdate and t1.vchdate<=@vchdate1 and t1.branch_id=@branch_id";
+                dt = dbConnection.GetDataTableWithParameter(strnewrecord, spb2_2);
+            }
+
+
+
+            ReportDocument crystalReport1 = new ReportDocument();
+
+            crystalReport1.Load(Server.MapPath("~/CrystalReports/VoucherList.rpt"));
+            crystalReport1.DataDefinition.FormulaFields["CompanyName"].Text = "'" + CompanyName + "'";
+            crystalReport1.DataDefinition.FormulaFields["BranchName"].Text = "'" + BranchName + "'";
+            crystalReport1.DataDefinition.FormulaFields["Info1"].Text = "'" + Info1 + "'";
+            crystalReport1.DataDefinition.FormulaFields["Info2"].Text = "'" + Info2 + "'";
+
+            crystalReport1.SetDataSource(dt);
+
+            try
+            {
+                string exportPath = Server.MapPath("~/Reports/zahid.pdf");
+                crystalReport1.ExportToDisk(ExportFormatType.PortableDocFormat, exportPath);
+                Response.Write("<script>");
+                Response.Write("window.open('ViewPDF.aspx?reportFile=" + Server.UrlEncode(exportPath) + "','_blank')");
+                Response.Write("<" + "/script>");
+            }
+
+            catch (Exception ex)
+            {
+                Response.Write(ex.Message.ToString());
+            }
+        }
+
+        protected void Button3_Click(object sender, EventArgs e)
+        {
+            string CompanyName = dbConnection.GetColumnValWithoutParameter("select name from companysetup", "name");
+
+            string BranchName = "Branch: " + DropDownList1.SelectedItem.Text;
+
+            string Info1 = "From: " + TextBox1.Text + " To: " + TextBox2.Text;
+
+            string Info2 = "Voucher List Report";
+            DataTable dt = new DataTable();
+            if (DropDownList1.SelectedItem.Text == "All")
+            {
+                SqlParameter[] spb3_1 =
+                        {
+                            new SqlParameter("@vchno", SqlDbType.BigInt) { Value = TextBox3.Text },
+                        };
+                strnewrecord = "";
+                strnewrecord = "select t1.vchno as num3,convert(varchar,t1.vchdate,103) as char2,t2.accno as char3,t2.name as char4,t1.chqno as char5,t1.remarks as char6,t1.debit as num1,t1.credit as num2 from journalpostdetails t1 join chartofaccounts t2 on t1.chartofaccount_id=t2.id where t1.vchno=@vchno";
+                dt = dbConnection.GetDataTableWithParameter(strnewrecord, spb3_1);
+            }
+            else
+            {
+                SqlParameter[] spb3_2 =
+                        {
+                            new SqlParameter("@branch_id", SqlDbType.BigInt) { Value = DropDownList1.SelectedValue },
+                            new SqlParameter("@vchno", SqlDbType.BigInt) { Value = TextBox3.Text },
+                        };
+                strnewrecord = "";
+                strnewrecord = "";
+                strnewrecord = "select t1.vchno as num3,convert(varchar,t1.vchdate,103) as char2,t2.accno as char3,t2.name as char4,t1.chqno as char5,t1.remarks as char6,t1.debit as num1,t1.credit as num2 from journalpostdetails t1 join chartofaccounts t2 on t1.chartofaccount_id=t2.id where t1.vchno=@vchno and t1.branch_id=@branch_id";
+                dt = dbConnection.GetDataTableWithParameter(strnewrecord, spb3_2);
+            }
+
+
+
+            ReportDocument crystalReport1 = new ReportDocument();
+
+            crystalReport1.Load(Server.MapPath("~/CrystalReports/VoucherList.rpt"));
+            crystalReport1.DataDefinition.FormulaFields["CompanyName"].Text = "'" + CompanyName + "'";
+            crystalReport1.DataDefinition.FormulaFields["BranchName"].Text = "'" + BranchName + "'";
+            crystalReport1.DataDefinition.FormulaFields["Info1"].Text = "'" + Info1 + "'";
+            crystalReport1.DataDefinition.FormulaFields["Info2"].Text = "'" + Info2 + "'";
+
+            crystalReport1.SetDataSource(dt);
+
+            try
+            {
+                string exportPath = Server.MapPath("~/Reports/zahid.pdf");
+                crystalReport1.ExportToDisk(ExportFormatType.PortableDocFormat, exportPath);
+                Response.Write("<script>");
+                Response.Write("window.open('ViewPDF.aspx?reportFile=" + Server.UrlEncode(exportPath) + "','_blank')");
+                Response.Write("<" + "/script>");
+            }
+
+            catch (Exception ex)
+            {
+                Response.Write(ex.Message.ToString());
+            }
+        }
+    }
+}

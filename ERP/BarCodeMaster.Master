@@ -1,0 +1,33 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="BarCodeMaster.master.cs" Inherits="ERP.BarCodeMaster" %>
+
+<!DOCTYPE html>
+
+<html>
+<head id="Head1" runat="server">
+    <title></title>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+    <link rel="stylesheet" href="fonts.css" type="text/css" charset="utf-8" />
+
+    <style type="text/css">
+        .demo {
+            font-family: 'Conv_IDAutomationHC39M',Sans-Serif;
+            font-size: x-small;
+        }
+    </style>
+    <style>
+        .vertical {
+            writing-mode: tb-rl;
+            filter: flipH flipV;
+        }
+    </style>
+</head>
+<body style="margin-left: 0px; margin-top: 0px">
+    <form id="form1" runat="server">
+        <div align="left" style="font-size: xx-small">
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+    </form>
+</body>
+</html>
