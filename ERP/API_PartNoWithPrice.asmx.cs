@@ -22,8 +22,9 @@ namespace ERP
             {
                 using (SqlCommand cmd = new SqlCommand())
                 {
-                    cmd.CommandText = "select concat(t2.part_no,' - ',t2.part_name,' (',t1.mrp,')') as name,t2.id from purchasedetails t1 join products t2 on t1.product_id=t2.id where " +
-                                            " (t2.part_no like '%' + @SearchText + '%' or t2.alter_part_no like @SearchText + '%' or t2.part_name like @SearchText + '%') group by t2.part_no,t2.part_name,t1.mrp,t2.id";
+                    //Salebill Entry te MRP Add 31/07/24
+                    cmd.CommandText = "select concat(t2.part_no,' - ',t2.part_name,' (',t1.MRP,')') as name,t2.id from purchasedetails t1 join products t2 on t1.product_id=t2.id where " +
+                                            " (t2.part_no like '%' + @SearchText + '%' or t2.alter_part_no like @SearchText + '%' or t2.part_name like @SearchText + '%') group by t2.part_no,t2.part_name,t1.MRP,t2.id";
 
                     //cmd.CommandText = "select t2.part_no as name,t2.id from purchasedetails t1 join products t2 on t1.product_id=t2.id where " +
                     //						" (t2.part_no like '%' + @SearchText + '%' or t2.alter_part_no like @SearchText + '%' or t2.part_name like @SearchText + '%') group by t2.part_no,t2.part_name,t1.mrp,t2.id";

@@ -96,7 +96,7 @@ namespace ERP
                         new SqlParameter("@bill_date1", SqlDbType.Date) { Value = Convert.ToDateTime(myBaseClass.getdate(TextBox1.Text)) },
                         new SqlParameter("@bill_date2", SqlDbType.Date) { Value = Convert.ToDateTime(myBaseClass.getdate(TextBox2.Text)) },
                     };
-                    strnewrecord = "select ROW_NUMBER() over (order by t1.id) as num1,concat(t2.cont_no,' (' ,t2.name,')') as char1,convert(varchar(16),t1.s_inv_no) as char2,convert(varchar,t1.bill_date,103) as char3,t1.bill_amount as num2,t1.vat_amount as num3,t1.cash_discount as num4,t1.product_discount as num5,t1.total_amount as num6,t3.user_name as char4 from sales t1 join customers t2 on t1.customer_id=t2.id join users t3 on t1.user_id=t3.id where t1.bill_date>=@bill_date1 and t1.bill_date<=@bill_date2 order by t1.bill_date";
+                    strnewrecord = "select ROW_NUMBER() over (order by t1.id) as num1,concat(t2.cont_no,' (' ,t2.name,')') as char1,convert(varchar(16),t1.s_inv_no) as char2,convert(varchar,t1.bill_date,103) as char3,t1.bill_amount as num2,t1.vat_amount as num3,t1.cash_discount as num4,t1.product_discount as num5,t1.total_amount as num6,t3.user_name as char4,(select sum(QUANTITY) from SALERETURNS where S_INV_NO=t1.S_INV_NO) as num7,(select sum(UNIT_PRICE) from SALERETURNS where S_INV_NO=t1.S_INV_NO) as num8 from sales t1 join customers t2 on t1.customer_id=t2.id join users t3 on t1.user_id=t3.id where t1.bill_date>=@bill_date1 and t1.bill_date<=@bill_date2 order by t1.bill_date";
                     dt = dbConnection.GetDataTableWithParameter(strnewrecord, sp1);
                 }
                 if (DropDownList4.SelectedValue == "1")
@@ -106,7 +106,7 @@ namespace ERP
                         new SqlParameter("@bill_date1", SqlDbType.Date) { Value = Convert.ToDateTime(myBaseClass.getdate(TextBox1.Text)) },
                         new SqlParameter("@bill_date2", SqlDbType.Date) { Value = Convert.ToDateTime(myBaseClass.getdate(TextBox2.Text)) },
                     };
-                    strnewrecord = "select ROW_NUMBER() over (order by t1.id) as num1,concat(t2.cont_no,' (' ,t2.name,')') as char1,convert(varchar(16),t1.s_inv_no) as char2,convert(varchar,t1.bill_date,103) as char3,t1.bill_amount as num2,t1.vat_amount as num3,t1.cash_discount as num4,t1.product_discount as num5,t1.total_amount as num6,t3.user_name as char4 from sales t1 join customers t2 on t1.customer_id=t2.id join users t3 on t1.user_id=t3.id where t1.bill_date>=@bill_date1 and t1.bill_date<=@bill_date2 and t1.job_id is not null order by t1.bill_date";
+                    strnewrecord = "select ROW_NUMBER() over (order by t1.id) as num1,concat(t2.cont_no,' (' ,t2.name,')') as char1,convert(varchar(16),t1.s_inv_no) as char2,convert(varchar,t1.bill_date,103) as char3,t1.bill_amount as num2,t1.vat_amount as num3,t1.cash_discount as num4,t1.product_discount as num5,t1.total_amount as num6,t3.user_name as char4,(select sum(QUANTITY) from SALERETURNS where S_INV_NO=t1.S_INV_NO) as num7,(select sum(UNIT_PRICE) from SALERETURNS where S_INV_NO=t1.S_INV_NO) as num8 from sales t1 join customers t2 on t1.customer_id=t2.id join users t3 on t1.user_id=t3.id where t1.bill_date>=@bill_date1 and t1.bill_date<=@bill_date2 and t1.job_id is not null order by t1.bill_date";
                     dt = dbConnection.GetDataTableWithParameter(strnewrecord, sp1);
                 }
                 if (DropDownList4.SelectedValue == "2")
@@ -116,7 +116,7 @@ namespace ERP
                         new SqlParameter("@bill_date1", SqlDbType.Date) { Value = Convert.ToDateTime(myBaseClass.getdate(TextBox1.Text)) },
                         new SqlParameter("@bill_date2", SqlDbType.Date) { Value = Convert.ToDateTime(myBaseClass.getdate(TextBox2.Text)) },
                     };
-                    strnewrecord = "select ROW_NUMBER() over (order by t1.id) as num1,concat(t2.cont_no,' (' ,t2.name,')') as char1,convert(varchar(16),t1.s_inv_no) as char2,convert(varchar,t1.bill_date,103) as char3,t1.bill_amount as num2,t1.vat_amount as num3,t1.cash_discount as num4,t1.product_discount as num5,t1.total_amount as num6,t3.user_name as char4 from sales t1 join customers t2 on t1.customer_id=t2.id join users t3 on t1.user_id=t3.id where t1.bill_date>=@bill_date1 and t1.bill_date<=@bill_date2 and t1.job_id is null order by t1.bill_date";
+                    strnewrecord = "select ROW_NUMBER() over (order by t1.id) as num1,concat(t2.cont_no,' (' ,t2.name,')') as char1,convert(varchar(16),t1.s_inv_no) as char2,convert(varchar,t1.bill_date,103) as char3,t1.bill_amount as num2,t1.vat_amount as num3,t1.cash_discount as num4,t1.product_discount as num5,t1.total_amount as num6,t3.user_name as char4,(select sum(QUANTITY) from SALERETURNS where S_INV_NO=t1.S_INV_NO) as num7,(select sum(UNIT_PRICE) from SALERETURNS where S_INV_NO=t1.S_INV_NO) as num8 from sales t1 join customers t2 on t1.customer_id=t2.id join users t3 on t1.user_id=t3.id where t1.bill_date>=@bill_date1 and t1.bill_date<=@bill_date2 and t1.job_id is null order by t1.bill_date";
                     dt = dbConnection.GetDataTableWithParameter(strnewrecord, sp1);
                 }
             }
@@ -130,7 +130,7 @@ namespace ERP
                         new SqlParameter("@bill_date2", SqlDbType.Date) { Value = Convert.ToDateTime(myBaseClass.getdate(TextBox2.Text)) },
                         new SqlParameter("@branch_id", SqlDbType.BigInt) { Value = DropDownList1.SelectedValue },
                     };
-                    strnewrecord = "select ROW_NUMBER() over (order by t1.id) as num1,concat(t2.cont_no,' (' ,t2.name,')') as char1,convert(varchar(16),t1.s_inv_no) as char2,convert(varchar,t1.bill_date,103) as char3,t1.bill_amount as num2,t1.vat_amount as num3,t1.cash_discount as num4,t1.product_discount as num5,t1.total_amount as num6,t3.user_name as char4 from sales t1 join customers t2 on t1.customer_id=t2.id join users t3 on t1.user_id=t3.id where t1.bill_date>=@bill_date1 and t1.bill_date<=@bill_date2 and t1.branch_id=@branch_id order by t1.bill_date";
+                    strnewrecord = "select ROW_NUMBER() over (order by t1.id) as num1,concat(t2.cont_no,' (' ,t2.name,')') as char1,convert(varchar(16),t1.s_inv_no) as char2,convert(varchar,t1.bill_date,103) as char3,t1.bill_amount as num2,t1.vat_amount as num3,t1.cash_discount as num4,t1.product_discount as num5,t1.total_amount as num6,t3.user_name as char4,(select sum(QUANTITY) from SALERETURNS where S_INV_NO=t1.S_INV_NO) as num7,(select sum(UNIT_PRICE) from SALERETURNS where S_INV_NO=t1.S_INV_NO) as num8 from sales t1 join customers t2 on t1.customer_id=t2.id join users t3 on t1.user_id=t3.id where t1.bill_date>=@bill_date1 and t1.bill_date<=@bill_date2 and t1.branch_id=@branch_id order by t1.bill_date";
                     dt = dbConnection.GetDataTableWithParameter(strnewrecord, sp1);
                 }
                 if (DropDownList4.SelectedValue == "1")
@@ -141,7 +141,7 @@ namespace ERP
                         new SqlParameter("@bill_date2", SqlDbType.Date) { Value = Convert.ToDateTime(myBaseClass.getdate(TextBox2.Text)) },
                         new SqlParameter("@branch_id", SqlDbType.BigInt) { Value = DropDownList1.SelectedValue },
                     };
-                    strnewrecord = "select ROW_NUMBER() over (order by t1.id) as num1,concat(t2.cont_no,' (' ,t2.name,')') as char1,convert(varchar(16),t1.s_inv_no) as char2,convert(varchar,t1.bill_date,103) as char3,t1.bill_amount as num2,t1.vat_amount as num3,t1.cash_discount as num4,t1.product_discount as num5,t1.total_amount as num6,t3.user_name as char4 from sales t1 join customers t2 on t1.customer_id=t2.id join users t3 on t1.user_id=t3.id where t1.bill_date>=@bill_date1 and t1.bill_date<=@bill_date2 and t1.branch_id=@branch_id and t1.job_id is not null order by t1.bill_date";
+                    strnewrecord = "select ROW_NUMBER() over (order by t1.id) as num1,concat(t2.cont_no,' (' ,t2.name,')') as char1,convert(varchar(16),t1.s_inv_no) as char2,convert(varchar,t1.bill_date,103) as char3,t1.bill_amount as num2,t1.vat_amount as num3,t1.cash_discount as num4,t1.product_discount as num5,t1.total_amount as num6,t3.user_name as char4,(select sum(QUANTITY) from SALERETURNS where S_INV_NO=t1.S_INV_NO) as num7,(select sum(UNIT_PRICE) from SALERETURNS where S_INV_NO=t1.S_INV_NO) as num8 from sales t1 join customers t2 on t1.customer_id=t2.id join users t3 on t1.user_id=t3.id where t1.bill_date>=@bill_date1 and t1.bill_date<=@bill_date2 and t1.branch_id=@branch_id and t1.job_id is not null order by t1.bill_date";
                     dt = dbConnection.GetDataTableWithParameter(strnewrecord, sp1);
                 }
                 if (DropDownList4.SelectedValue == "2")
@@ -152,7 +152,7 @@ namespace ERP
                         new SqlParameter("@bill_date2", SqlDbType.Date) { Value = Convert.ToDateTime(myBaseClass.getdate(TextBox2.Text)) },
                         new SqlParameter("@branch_id", SqlDbType.BigInt) { Value = DropDownList1.SelectedValue },
                     };
-                    strnewrecord = "select ROW_NUMBER() over (order by t1.id) as num1,concat(t2.cont_no,' (' ,t2.name,')') as char1,convert(varchar(16),t1.s_inv_no) as char2,convert(varchar,t1.bill_date,103) as char3,t1.bill_amount as num2,t1.vat_amount as num3,t1.cash_discount as num4,t1.product_discount as num5,t1.total_amount as num6,t3.user_name as char4 from sales t1 join customers t2 on t1.customer_id=t2.id join users t3 on t1.user_id=t3.id where t1.bill_date>=@bill_date1 and t1.bill_date<=@bill_date2 and t1.branch_id=@branch_id and t1.job_id is null order by t1.bill_date";
+                    strnewrecord = "select ROW_NUMBER() over (order by t1.id) as num1,concat(t2.cont_no,' (' ,t2.name,')') as char1,convert(varchar(16),t1.s_inv_no) as char2,convert(varchar,t1.bill_date,103) as char3,t1.bill_amount as num2,t1.vat_amount as num3,t1.cash_discount as num4,t1.product_discount as num5,t1.total_amount as num6,t3.user_name as char4,(select sum(QUANTITY) from SALERETURNS where S_INV_NO=t1.S_INV_NO) as num7,(select sum(UNIT_PRICE) from SALERETURNS where S_INV_NO=t1.S_INV_NO) as num8 from sales t1 join customers t2 on t1.customer_id=t2.id join users t3 on t1.user_id=t3.id where t1.bill_date>=@bill_date1 and t1.bill_date<=@bill_date2 and t1.branch_id=@branch_id and t1.job_id is null order by t1.bill_date";
                     dt = dbConnection.GetDataTableWithParameter(strnewrecord, sp1);
                 }
             }
@@ -166,7 +166,7 @@ namespace ERP
                         new SqlParameter("@bill_date2", SqlDbType.Date) { Value = Convert.ToDateTime(myBaseClass.getdate(TextBox2.Text)) },
                         new SqlParameter("@customer_id", SqlDbType.BigInt) { Value = DropDownList2.SelectedValue },
                     };
-                    strnewrecord = "select ROW_NUMBER() over (order by t1.id) as num1,concat(t2.cont_no,' (' ,t2.name,')') as char1,convert(varchar(16),t1.s_inv_no) as char2,convert(varchar,t1.bill_date,103) as char3,t1.bill_amount as num2,t1.vat_amount as num3,t1.cash_discount as num4,t1.product_discount as num5,t1.total_amount as num6,t3.user_name as char4 from sales t1 join customers t2 on t1.customer_id=t2.id join users t3 on t1.user_id=t3.id where t1.bill_date>=@bill_date1 and t1.bill_date<=@bill_date2 and t1.customer_id=@customer_id order by t1.bill_date";
+                    strnewrecord = "select ROW_NUMBER() over (order by t1.id) as num1,concat(t2.cont_no,' (' ,t2.name,')') as char1,convert(varchar(16),t1.s_inv_no) as char2,convert(varchar,t1.bill_date,103) as char3,t1.bill_amount as num2,t1.vat_amount as num3,t1.cash_discount as num4,t1.product_discount as num5,t1.total_amount as num6,t3.user_name as char4,(select sum(QUANTITY) from SALERETURNS where S_INV_NO=t1.S_INV_NO) as num7,(select sum(UNIT_PRICE) from SALERETURNS where S_INV_NO=t1.S_INV_NO) as num8 from sales t1 join customers t2 on t1.customer_id=t2.id join users t3 on t1.user_id=t3.id where t1.bill_date>=@bill_date1 and t1.bill_date<=@bill_date2 and t1.customer_id=@customer_id order by t1.bill_date";
                     dt = dbConnection.GetDataTableWithParameter(strnewrecord, sp1);
                 }
                 if (DropDownList4.SelectedValue == "1")
@@ -177,7 +177,7 @@ namespace ERP
                         new SqlParameter("@bill_date2", SqlDbType.Date) { Value = Convert.ToDateTime(myBaseClass.getdate(TextBox2.Text)) },
                         new SqlParameter("@customer_id", SqlDbType.BigInt) { Value = DropDownList2.SelectedValue },
                     };
-                    strnewrecord = "select ROW_NUMBER() over (order by t1.id) as num1,concat(t2.cont_no,' (' ,t2.name,')') as char1,convert(varchar(16),t1.s_inv_no) as char2,convert(varchar,t1.bill_date,103) as char3,t1.bill_amount as num2,t1.vat_amount as num3,t1.cash_discount as num4,t1.product_discount as num5,t1.total_amount as num6,t3.user_name as char4 from sales t1 join customers t2 on t1.customer_id=t2.id join users t3 on t1.user_id=t3.id where t1.bill_date>=@bill_date1 and t1.bill_date<=@bill_date2 and t1.customer_id=@customer_id and t1.job_id is not null order by t1.bill_date";
+                    strnewrecord = "select ROW_NUMBER() over (order by t1.id) as num1,concat(t2.cont_no,' (' ,t2.name,')') as char1,convert(varchar(16),t1.s_inv_no) as char2,convert(varchar,t1.bill_date,103) as char3,t1.bill_amount as num2,t1.vat_amount as num3,t1.cash_discount as num4,t1.product_discount as num5,t1.total_amount as num6,t3.user_name as char4,(select sum(QUANTITY) from SALERETURNS where S_INV_NO=t1.S_INV_NO) as num7,(select sum(UNIT_PRICE) from SALERETURNS where S_INV_NO=t1.S_INV_NO) as num8 from sales t1 join customers t2 on t1.customer_id=t2.id join users t3 on t1.user_id=t3.id where t1.bill_date>=@bill_date1 and t1.bill_date<=@bill_date2 and t1.customer_id=@customer_id and t1.job_id is not null order by t1.bill_date";
                     dt = dbConnection.GetDataTableWithParameter(strnewrecord, sp1);
                 }
                 if (DropDownList4.SelectedValue == "2")
@@ -188,7 +188,7 @@ namespace ERP
                         new SqlParameter("@bill_date2", SqlDbType.Date) { Value = Convert.ToDateTime(myBaseClass.getdate(TextBox2.Text)) },
                         new SqlParameter("@customer_id", SqlDbType.BigInt) { Value = DropDownList2.SelectedValue },
                     };
-                    strnewrecord = "select ROW_NUMBER() over (order by t1.id) as num1,concat(t2.cont_no,' (' ,t2.name,')') as char1,convert(varchar(16),t1.s_inv_no) as char2,convert(varchar,t1.bill_date,103) as char3,t1.bill_amount as num2,t1.vat_amount as num3,t1.cash_discount as num4,t1.product_discount as num5,t1.total_amount as num6,t3.user_name as char4 from sales t1 join customers t2 on t1.customer_id=t2.id join users t3 on t1.user_id=t3.id where t1.bill_date>=@bill_date1 and t1.bill_date<=@bill_date2 and t1.customer_id=@customer_id and t1.job_id is null order by t1.bill_date";
+                    strnewrecord = "select ROW_NUMBER() over (order by t1.id) as num1,concat(t2.cont_no,' (' ,t2.name,')') as char1,convert(varchar(16),t1.s_inv_no) as char2,convert(varchar,t1.bill_date,103) as char3,t1.bill_amount as num2,t1.vat_amount as num3,t1.cash_discount as num4,t1.product_discount as num5,t1.total_amount as num6,t3.user_name as char4,(select sum(QUANTITY) from SALERETURNS where S_INV_NO=t1.S_INV_NO) as num7,(select sum(UNIT_PRICE) from SALERETURNS where S_INV_NO=t1.S_INV_NO) as num8 from sales t1 join customers t2 on t1.customer_id=t2.id join users t3 on t1.user_id=t3.id where t1.bill_date>=@bill_date1 and t1.bill_date<=@bill_date2 and t1.customer_id=@customer_id and t1.job_id is null order by t1.bill_date";
                     dt = dbConnection.GetDataTableWithParameter(strnewrecord, sp1);
                 }
             }
@@ -203,7 +203,7 @@ namespace ERP
                         new SqlParameter("@branch_id", SqlDbType.BigInt) { Value = DropDownList1.SelectedValue },
                         new SqlParameter("@customer_id", SqlDbType.BigInt) { Value = DropDownList2.SelectedValue },
                     };
-                    strnewrecord = "select ROW_NUMBER() over (order by t1.id) as num1,concat(t2.cont_no,' (' ,t2.name,')') as char1,convert(varchar(16),t1.s_inv_no) as char2,convert(varchar,t1.bill_date,103) as char3,t1.bill_amount as num2,t1.vat_amount as num3,t1.cash_discount as num4,t1.product_discount as num5,t1.total_amount as num6,t3.user_name as char4 from sales t1 join customers t2 on t1.customer_id=t2.id join users t3 on t1.user_id=t3.id where t1.bill_date>=@bill_date1 and t1.bill_date<=@bill_date2 and t1.branch_id=@branch_id and t1.customer_id=@customer_id order by t1.bill_date";
+                    strnewrecord = "select ROW_NUMBER() over (order by t1.id) as num1,concat(t2.cont_no,' (' ,t2.name,')') as char1,convert(varchar(16),t1.s_inv_no) as char2,convert(varchar,t1.bill_date,103) as char3,t1.bill_amount as num2,t1.vat_amount as num3,t1.cash_discount as num4,t1.product_discount as num5,t1.total_amount as num6,t3.user_name as char4,(select sum(QUANTITY) from SALERETURNS where S_INV_NO=t1.S_INV_NO) as num7,(select sum(UNIT_PRICE) from SALERETURNS where S_INV_NO=t1.S_INV_NO) as num8 from sales t1 join customers t2 on t1.customer_id=t2.id join users t3 on t1.user_id=t3.id where t1.bill_date>=@bill_date1 and t1.bill_date<=@bill_date2 and t1.branch_id=@branch_id and t1.customer_id=@customer_id order by t1.bill_date";
                     dt = dbConnection.GetDataTableWithParameter(strnewrecord, sp1);
                 }
                 if (DropDownList4.SelectedValue == "1")
@@ -215,7 +215,7 @@ namespace ERP
                         new SqlParameter("@branch_id", SqlDbType.BigInt) { Value = DropDownList1.SelectedValue },
                         new SqlParameter("@customer_id", SqlDbType.BigInt) { Value = DropDownList2.SelectedValue },
                     };
-                    strnewrecord = "select ROW_NUMBER() over (order by t1.id) as num1,concat(t2.cont_no,' (' ,t2.name,')') as char1,convert(varchar(16),t1.s_inv_no) as char2,convert(varchar,t1.bill_date,103) as char3,t1.bill_amount as num2,t1.vat_amount as num3,t1.cash_discount as num4,t1.product_discount as num5,t1.total_amount as num6,t3.user_name as char4 from sales t1 join customers t2 on t1.customer_id=t2.id join users t3 on t1.user_id=t3.id where t1.bill_date>=@bill_date1 and t1.bill_date<=@bill_date2 and t1.branch_id=@branch_id and t1.customer_id=@customer_id and t1.job_id is not null order by t1.bill_date";
+                    strnewrecord = "select ROW_NUMBER() over (order by t1.id) as num1,concat(t2.cont_no,' (' ,t2.name,')') as char1,convert(varchar(16),t1.s_inv_no) as char2,convert(varchar,t1.bill_date,103) as char3,t1.bill_amount as num2,t1.vat_amount as num3,t1.cash_discount as num4,t1.product_discount as num5,t1.total_amount as num6,t3.user_name as char4,(select sum(QUANTITY) from SALERETURNS where S_INV_NO=t1.S_INV_NO) as num7,(select sum(UNIT_PRICE) from SALERETURNS where S_INV_NO=t1.S_INV_NO) as num8 from sales t1 join customers t2 on t1.customer_id=t2.id join users t3 on t1.user_id=t3.id where t1.bill_date>=@bill_date1 and t1.bill_date<=@bill_date2 and t1.branch_id=@branch_id and t1.customer_id=@customer_id and t1.job_id is not null order by t1.bill_date";
                     dt = dbConnection.GetDataTableWithParameter(strnewrecord, sp1);
                 }
                 if (DropDownList4.SelectedValue == "2")
@@ -227,7 +227,7 @@ namespace ERP
                         new SqlParameter("@branch_id", SqlDbType.BigInt) { Value = DropDownList1.SelectedValue },
                         new SqlParameter("@customer_id", SqlDbType.BigInt) { Value = DropDownList2.SelectedValue },
                     };
-                    strnewrecord = "select ROW_NUMBER() over (order by t1.id) as num1,concat(t2.cont_no,' (' ,t2.name,')') as char1,convert(varchar(16),t1.s_inv_no) as char2,convert(varchar,t1.bill_date,103) as char3,t1.bill_amount as num2,t1.vat_amount as num3,t1.cash_discount as num4,t1.product_discount as num5,t1.total_amount as num6,t3.user_name as char4 from sales t1 join customers t2 on t1.customer_id=t2.id join users t3 on t1.user_id=t3.id where t1.bill_date>=@bill_date1 and t1.bill_date<=@bill_date2 and t1.branch_id=@branch_id and t1.customer_id=@customer_id and t1.job_id is null order by t1.bill_date";
+                    strnewrecord = "select ROW_NUMBER() over (order by t1.id) as num1,concat(t2.cont_no,' (' ,t2.name,')') as char1,convert(varchar(16),t1.s_inv_no) as char2,convert(varchar,t1.bill_date,103) as char3,t1.bill_amount as num2,t1.vat_amount as num3,t1.cash_discount as num4,t1.product_discount as num5,t1.total_amount as num6,t3.user_name as char4,(select sum(QUANTITY) from SALERETURNS where S_INV_NO=t1.S_INV_NO) as num7,(select sum(UNIT_PRICE) from SALERETURNS where S_INV_NO=t1.S_INV_NO) as num8 from sales t1 join customers t2 on t1.customer_id=t2.id join users t3 on t1.user_id=t3.id where t1.bill_date>=@bill_date1 and t1.bill_date<=@bill_date2 and t1.branch_id=@branch_id and t1.customer_id=@customer_id and t1.job_id is null order by t1.bill_date";
                     dt = dbConnection.GetDataTableWithParameter(strnewrecord, sp1);
                 }
             }

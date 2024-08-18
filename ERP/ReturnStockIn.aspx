@@ -32,6 +32,12 @@
                             <asp:TextBox ID="TextBox4" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                         </div>
                     </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <asp:Label ID="Label6" runat="server" Text="Rate:" CssClass="required"></asp:Label>
+                            <asp:TextBox ID="TextBox7" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
+                        </div>
+                    </div>
                     <div class="col-md-2">
                         <div class="form-group">
                             <asp:Label ID="Label7" runat="server" Text="Return Date :" CssClass="required"></asp:Label>

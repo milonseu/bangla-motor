@@ -97,7 +97,7 @@ namespace ERP
                 strnewrecord = strnewrecord + " as num1,";
                 strnewrecord = strnewrecord + "(case when (select sum(t3.quantity) from purchasedetails t3 where t3.product_id=t1.id and t3.bill_date>=@bill_date1 and t3.bill_date<=@bill_date2) is null then 0 else (select sum(t3.quantity) from purchasedetails t3 where t3.product_id=t1.id and t3.bill_date>=@bill_date1 and t3.bill_date<=@bill_date2) end) as num2,";
                 strnewrecord = strnewrecord + "(case when (select sum(t4.quantity) from saledetails t4 where t4.product_id=t1.id and t4.bill_date>=@bill_date1 and t4.bill_date<=@bill_date2) is null then 0 else (select sum(t4.quantity) from saledetails t4 where t4.product_id=t1.id and t4.bill_date>=@bill_date1 and t4.bill_date<=@bill_date2) end) as num3 ";
-                strnewrecord = strnewrecord + ",(select sum(l1.cost_price)/sum(l1.quantity) from purchasedetails l1 where l1.product_id=t1.id) as num4,(select sum(l1.rate)/sum(l1.quantity) from saledetails l1 where l1.product_id=t1.id) as num5 from products t1 where t1.status=1 and ( ";
+                strnewrecord = strnewrecord + ",(select sum(l1.cost_price)/sum(l1.quantity) from purchasedetails l1 where l1.product_id=t1.id) as num4,(select sum(l1.rate)/sum(l1.quantity) from saledetails l1 where l1.product_id=t1.id) as num5,(select sum(QUANTITY) from SALERETURNS where PRODUCT_CODE=t1.PART_NO) as num6,(select sum(UNIT_PRICE) from SALERETURNS where PRODUCT_CODE=t1.PART_NO) as num7 from products t1 where t1.status=1 and ( ";
                 strnewrecord = strnewrecord + "(";
                 strnewrecord = strnewrecord + "(case when (select sum(t3.quantity) from purchasedetails t3 where t3.product_id=t1.id and t3.bill_date<@bill_date1) is null then 0 else (select sum(t3.quantity) from purchasedetails t3 where t3.product_id=t1.id and t3.bill_date<@bill_date1) end)";
                 strnewrecord = strnewrecord + "-";
@@ -125,7 +125,7 @@ namespace ERP
                 strnewrecord = strnewrecord + " as num1,";
                 strnewrecord = strnewrecord + "(case when (select sum(t3.quantity) from purchasedetails t3 where t3.product_id=t1.id and t3.bill_date>=@bill_date1 and t3.bill_date<=@bill_date2 and t3.branch_id=@branch_id) is null then 0 else (select sum(t3.quantity) from purchasedetails t3 where t3.product_id=t1.id and t3.bill_date>=@bill_date1 and t3.bill_date<=@bill_date2 and t3.branch_id=@branch_id) end) as num2,";
                 strnewrecord = strnewrecord + "(case when (select sum(t4.quantity) from saledetails t4 where t4.product_id=t1.id and t4.bill_date>=@bill_date1 and t4.bill_date<=@bill_date2 and t4.branch_id=@branch_id) is null then 0 else (select sum(t4.quantity) from saledetails t4 where t4.product_id=t1.id and t4.bill_date>=@bill_date1 and t4.bill_date<=@bill_date2 and t4.branch_id=@branch_id) end) as num3 ";
-                strnewrecord = strnewrecord + ",(select sum(l1.cost_price)/sum(l1.quantity) from purchasedetails l1 where l1.product_id=t1.id) as num4,(select sum(l1.rate)/sum(l1.quantity) from saledetails l1 where l1.product_id=t1.id) as num5 from products t1 where t1.status=1 and ( ";
+                strnewrecord = strnewrecord + ",(select sum(l1.cost_price)/sum(l1.quantity) from purchasedetails l1 where l1.product_id=t1.id) as num4,(select sum(l1.rate)/sum(l1.quantity) from saledetails l1 where l1.product_id=t1.id) as num5,(select sum(QUANTITY) from SALERETURNS where PRODUCT_CODE=t1.PART_NO) as num6,(select sum(UNIT_PRICE) from SALERETURNS where PRODUCT_CODE=t1.PART_NO) as num7 from products t1 where t1.status=1 and ( ";
                 strnewrecord = strnewrecord + "(";
                 strnewrecord = strnewrecord + "(case when (select sum(t3.quantity) from purchasedetails t3 where t3.product_id=t1.id and t3.bill_date<@bill_date1) is null then 0 else (select sum(t3.quantity) from purchasedetails t3 where t3.product_id=t1.id and t3.bill_date<@bill_date1) end)";
                 strnewrecord = strnewrecord + "-";
@@ -140,7 +140,7 @@ namespace ERP
 
             ReportDocument crystalReport1 = new ReportDocument();
 
-            crystalReport1.Load(Server.MapPath("~/CrystalReports/StockReport.rpt"));
+            crystalReport1.Load(Server.MapPath("~/CrystalReports/StockReport1.rpt"));
             crystalReport1.DataDefinition.FormulaFields["CompanyName"].Text = "'" + CompanyName + "'";
             crystalReport1.DataDefinition.FormulaFields["BranchName"].Text = "'" + BranchName + "'";
             crystalReport1.DataDefinition.FormulaFields["Info1"].Text = "'" + Info1 + "'";

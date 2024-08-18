@@ -60,6 +60,166 @@ namespace ERP
 			}
 		}
 		//Submit Button
+
+
+		//protected void Button2_Click(object sender, EventArgs e)
+		//{
+		//	SqlParameter[] spb2_1 =
+		//		{
+		//			new SqlParameter("@s_inv_no", SqlDbType.BigInt) { Value = TextBox1.Text },
+		//		};
+		//	strnewrecord = "";
+		//	strnewrecord = "select id from sales where s_inv_no=@s_inv_no";
+		//	string sale_id = dbConnection.GetColumnVal(strnewrecord, "id", spb2_1);
+		//	if (sale_id == "")
+		//	{
+		//		string alertScript = "alert('Invalid invoice number!...');";
+		//		ScriptManager.RegisterStartupScript(Page, GetType(), "Key", alertScript, true);
+		//		return;
+		//	}
+
+		//	SqlParameter[] spb2_2 =
+		//		{
+		//			new SqlParameter("@PART_NO", SqlDbType.NVarChar, 20) { Value = TextBox2.Text },
+		//		};
+		//	strnewrecord = "";
+		//	strnewrecord = "select id from products where PART_NO=@PART_NO";
+		//	string product_id = dbConnection.GetColumnVal(strnewrecord, "id", spb2_2);
+		//	if (product_id == "")
+		//	{
+		//		string alertScript = "alert('Invalid product code!...');";
+		//		ScriptManager.RegisterStartupScript(Page, GetType(), "Key", alertScript, true);
+		//		return;
+		//	}
+
+		//	SqlParameter[] spb2_3 =
+		//		{
+		//			new SqlParameter("@sale_id", SqlDbType.BigInt) { Value = sale_id },
+		//			new SqlParameter("@product_id", SqlDbType.BigInt) { Value = product_id },
+		//		};
+		//	strnewrecord = "";
+		//	strnewrecord = "select sale_id,branch_id,customer_id,product_id,sum(quantity) as quantity,rate from saledetails where sale_id=@sale_id and product_id=@product_id group by sale_id,branch_id,customer_id,product_id,rate";
+		//	DataTable dt = dbConnection.GetDataTableWithParameter(strnewrecord, spb2_3);
+		//	if (dt.Rows.Count > 0)
+		//	{
+		//		if (int.Parse(TextBox3.Text) <= int.Parse(dt.Rows[0]["quantity"].ToString()))
+		//		{
+		//			int count = 0;
+		//			long returnId = 0;
+		//			string strconnection = dbConnection.strconnection;
+		//			SqlConnection myConnection = new SqlConnection(strconnection);
+		//			SqlTransaction transaction;
+		//			myConnection.Open();
+		//			transaction = myConnection.BeginTransaction();
+		//			try
+		//			{
+		//				strnewrecord = "";
+		//				strnewrecord = @"insert into salereturns (branch_id,sale_id,s_inv_no,product_id,product_code,quantity,rate,mobile_no,customer_id,return_date,user_id) 
+		//                              values (@branch_id,@sale_id,@s_inv_no,@product_id,@product_code,@quantity,@rate,@mobile_no,@customer_id,@return_date,@user_id);SELECT CAST(scope_identity() AS bigint)";
+		//				SqlCommand myCommand = new SqlCommand(strnewrecord, myConnection, transaction);
+		//				myCommand.Parameters.AddWithValue("@branch_id", dt.Rows[0]["branch_id"].ToString());
+		//				myCommand.Parameters.AddWithValue("@sale_id", dt.Rows[0]["sale_id"].ToString());
+		//				myCommand.Parameters.AddWithValue("@s_inv_no", TextBox1.Text);
+		//				myCommand.Parameters.AddWithValue("@product_id", dt.Rows[0]["product_id"].ToString());
+		//				myCommand.Parameters.AddWithValue("@product_code", TextBox2.Text.ToUpper());
+		//				myCommand.Parameters.AddWithValue("@quantity", TextBox3.Text);
+		//				myCommand.Parameters.AddWithValue("@rate", dt.Rows[0]["rate"].ToString());
+		//				myCommand.Parameters.AddWithValue("@mobile_no", TextBox4.Text);
+		//				myCommand.Parameters.AddWithValue("@customer_id", dt.Rows[0]["customer_id"].ToString());
+		//				myCommand.Parameters.AddWithValue("@return_date", myBaseClass.getdate(TextBox5.Text));
+		//				myCommand.Parameters.AddWithValue("@user_id", Request.Cookies["uid"].Value);
+		//				returnId = (long)myCommand.ExecuteScalar();
+
+		//				//strnewrecord = "";
+		//				//strnewrecord = @"insert into purchasedetails (purchase_id,branch_id,vendor_id,product_id,bill_date,grn_date,cost_price,sailing_price,mrp,quantity,salereturn_id) 
+		//				//                          values (0,@branch_id,0,@product_id,@bill_date,@grn_date,0,0,0,@quantity,@salereturn_id)";
+		//				//myCommand = new SqlCommand(strnewrecord, myConnection, transaction);
+		//				//myCommand.Parameters.AddWithValue("@branch_id", dt.Rows[0]["branch_id"].ToString());
+		//				//myCommand.Parameters.AddWithValue("@product_id", dt.Rows[0]["product_id"].ToString());
+		//				//myCommand.Parameters.AddWithValue("@bill_date", myBaseClass.getdate(TextBox5.Text));
+		//				//myCommand.Parameters.AddWithValue("@grn_date", myBaseClass.getdate(TextBox5.Text));
+		//				//myCommand.Parameters.AddWithValue("@quantity", TextBox3.Text);
+		//				//myCommand.Parameters.AddWithValue("@salereturn_id", returnId);
+		//				//myCommand.ExecuteNonQuery();
+
+		//		//		SqlParameter[] spb2_55 =
+		//  //      {
+		//		//	new SqlParameter("@sale_id", SqlDbType.BigInt) { Value = sale_id },
+		//		//	new SqlParameter("@product_id", SqlDbType.BigInt) { Value = product_id },
+		//		//};
+		//		//		strnewrecord = "";
+		//		//		strnewrecord = "select QUANTITY from purchasedetails where product_id=@product_id";
+		//		//		string quantity = dbConnection.GetColumnVal(strnewrecord, "QUANTITY", spb2_55);
+		//		//		var totalqty = int.Parse(quantity) + int.Parse(TextBox3.Text);
+
+
+		//		//		SqlParameter[] spb2_57 =
+		//		//{
+		//		//	new SqlParameter("@sale_id", SqlDbType.BigInt) { Value = sale_id },
+		//		//	new SqlParameter("@product_id", SqlDbType.BigInt) { Value = product_id },
+		//		//};
+
+		//		//		strnewrecord = "";
+		//		//		strnewrecord = "select VENDOR_ID from purchasedetails where product_id=@product_id";
+		//		//		string VENDOR_ID = dbConnection.GetColumnVal(strnewrecord, "VENDOR_ID", spb2_57);
+
+		//		//		strnewrecord = "";
+		//		//		strnewrecord = @"update purchasedetails set QUANTITY=@QUANTITY where PRODUCT_ID=" + product_id + "  and VENDOR_ID=" + VENDOR_ID + " ";
+		//		//		myCommand = new SqlCommand(strnewrecord, myConnection, transaction);
+		//		//		myCommand.Parameters.AddWithValue("@QUANTITY", totalqty);
+		//		//		myCommand.ExecuteNonQuery();
+
+
+		//				transaction.Commit();
+		//				myConnection.Close();
+
+		//				//Edokan Stock Update
+
+		//				//strnewrecord = "";
+		//				//strnewrecord = strnewrecord + "select t1.code as product_code, ";
+		//				//strnewrecord = strnewrecord + "(case when (select sum(t2.quantity) from openingstocks t2 where t2.product_id=t1.id) is null then 0 else (select t2.quantity from openingstocks t2 where t2.product_id=t1.id) end)";
+		//				//strnewrecord = strnewrecord + "+";
+		//				//strnewrecord = strnewrecord + "(";
+		//				//strnewrecord = strnewrecord + "(case when (select sum(t3.quantity) from purchasedetails t3 where t3.product_id=t1.id) is null then 0 else (select sum(t3.quantity) from purchasedetails t3 where t3.product_id=t1.id) end)";
+		//				//strnewrecord = strnewrecord + "-";
+		//				//strnewrecord = strnewrecord + "(case when (select sum(t4.quantity) from saledetails t4 where t4.product_id=t1.id) is null then 0 else (select sum(t4.quantity) from saledetails t4 where t4.product_id=t1.id) end)";
+		//				//strnewrecord = strnewrecord + ")";
+		//				//strnewrecord = strnewrecord + " as quantity";
+		//				//strnewrecord = strnewrecord + " from products t1 where t1.id='" + dt.Rows[0]["product_id"].ToString() + "'";
+
+		//				//UpdateEdocanStock(dbConnection.GetColumnValWithoutParameter(strnewrecord, "product_code"), dbConnection.GetColumnValWithoutParameter(strnewrecord, "quantity"));
+
+		//				count = 1;
+		//			}
+		//			catch (SqlException sqlError)
+		//			{
+		//				transaction.Rollback();
+		//				myConnection.Close();
+		//				string alertScript = sqlError.Message;
+		//				ScriptManager.RegisterStartupScript(Page, GetType(), "Key", alertScript, true);
+		//			}
+		//			if (count > 0)
+		//			{
+		//				string alertScript = "alert('Data Submitted Successfully!...');";
+		//				ScriptManager.RegisterStartupScript(Page, GetType(), "Key", alertScript, true);
+		//				Button3_Click(sender, e);
+		//			}
+		//		}
+		//		else
+		//		{
+		//			string alertScript = "alert('Invalid quantity!...');";
+		//			ScriptManager.RegisterStartupScript(Page, GetType(), "Key", alertScript, true);
+		//		}
+		//	}
+		//	else
+		//	{
+		//		string alertScript = "alert('No Data Found!...');";
+		//		ScriptManager.RegisterStartupScript(Page, GetType(), "Key", alertScript, true);
+		//	}
+		//}
+		
+
+		//Submit Button
 		protected void Button2_Click(object sender, EventArgs e)
 		{
 			SqlParameter[] spb2_1 =
@@ -100,6 +260,7 @@ namespace ERP
 			DataTable dt = dbConnection.GetDataTableWithParameter(strnewrecord, spb2_3);
 			if (dt.Rows.Count > 0)
 			{
+				
 				if (int.Parse(TextBox3.Text) <= int.Parse(dt.Rows[0]["quantity"].ToString()))
 				{
 					int count = 0;
@@ -112,8 +273,8 @@ namespace ERP
 					try
 					{
 						strnewrecord = "";
-						strnewrecord = @"insert into salereturns (branch_id,sale_id,s_inv_no,product_id,product_code,quantity,rate,mobile_no,customer_id,return_date,user_id) 
-                                values (@branch_id,@sale_id,@s_inv_no,@product_id,@product_code,@quantity,@rate,@mobile_no,@customer_id,@return_date,@user_id);SELECT CAST(scope_identity() AS bigint)";
+						strnewrecord = @"insert into salereturns (branch_id,sale_id,s_inv_no,product_id,product_code,quantity,rate,mobile_no,customer_id,return_date,user_id,UNIT_PRICE) 
+                                values (@branch_id,@sale_id,@s_inv_no,@product_id,@product_code,@quantity,@rate,@mobile_no,@customer_id,@return_date,@user_id,@UNIT_PRICE);SELECT CAST(scope_identity() AS bigint)";
 						SqlCommand myCommand = new SqlCommand(strnewrecord, myConnection, transaction);
 						myCommand.Parameters.AddWithValue("@branch_id", dt.Rows[0]["branch_id"].ToString());
 						myCommand.Parameters.AddWithValue("@sale_id", dt.Rows[0]["sale_id"].ToString());
@@ -121,71 +282,29 @@ namespace ERP
 						myCommand.Parameters.AddWithValue("@product_id", dt.Rows[0]["product_id"].ToString());
 						myCommand.Parameters.AddWithValue("@product_code", TextBox2.Text.ToUpper());
 						myCommand.Parameters.AddWithValue("@quantity", TextBox3.Text);
-						myCommand.Parameters.AddWithValue("@rate", dt.Rows[0]["rate"].ToString());
+						myCommand.Parameters.AddWithValue("@rate", TextBox7.Text);
 						myCommand.Parameters.AddWithValue("@mobile_no", TextBox4.Text);
 						myCommand.Parameters.AddWithValue("@customer_id", dt.Rows[0]["customer_id"].ToString());
 						myCommand.Parameters.AddWithValue("@return_date", myBaseClass.getdate(TextBox5.Text));
 						myCommand.Parameters.AddWithValue("@user_id", Request.Cookies["uid"].Value);
-						returnId = (long)myCommand.ExecuteScalar();
+                        myCommand.Parameters.AddWithValue("@UNIT_PRICE", TextBox7.Text);
+                        returnId = (long)myCommand.ExecuteScalar();
 
-						//strnewrecord = "";
-						//strnewrecord = @"insert into purchasedetails (purchase_id,branch_id,vendor_id,product_id,bill_date,grn_date,cost_price,sailing_price,mrp,quantity,salereturn_id) 
-						//                          values (0,@branch_id,0,@product_id,@bill_date,@grn_date,0,0,0,@quantity,@salereturn_id)";
-						//myCommand = new SqlCommand(strnewrecord, myConnection, transaction);
-						//myCommand.Parameters.AddWithValue("@branch_id", dt.Rows[0]["branch_id"].ToString());
-						//myCommand.Parameters.AddWithValue("@product_id", dt.Rows[0]["product_id"].ToString());
-						//myCommand.Parameters.AddWithValue("@bill_date", myBaseClass.getdate(TextBox5.Text));
-						//myCommand.Parameters.AddWithValue("@grn_date", myBaseClass.getdate(TextBox5.Text));
-						//myCommand.Parameters.AddWithValue("@quantity", TextBox3.Text);
-						//myCommand.Parameters.AddWithValue("@salereturn_id", returnId);
-						//myCommand.ExecuteNonQuery();
-
-				//		SqlParameter[] spb2_55 =
-		  //      {
-				//	new SqlParameter("@sale_id", SqlDbType.BigInt) { Value = sale_id },
-				//	new SqlParameter("@product_id", SqlDbType.BigInt) { Value = product_id },
-				//};
-				//		strnewrecord = "";
-				//		strnewrecord = "select QUANTITY from purchasedetails where product_id=@product_id";
-				//		string quantity = dbConnection.GetColumnVal(strnewrecord, "QUANTITY", spb2_55);
-				//		var totalqty = int.Parse(quantity) + int.Parse(TextBox3.Text);
-
-
-				//		SqlParameter[] spb2_57 =
-				//{
-				//	new SqlParameter("@sale_id", SqlDbType.BigInt) { Value = sale_id },
-				//	new SqlParameter("@product_id", SqlDbType.BigInt) { Value = product_id },
-				//};
-
-				//		strnewrecord = "";
-				//		strnewrecord = "select VENDOR_ID from purchasedetails where product_id=@product_id";
-				//		string VENDOR_ID = dbConnection.GetColumnVal(strnewrecord, "VENDOR_ID", spb2_57);
-
-				//		strnewrecord = "";
-				//		strnewrecord = @"update purchasedetails set QUANTITY=@QUANTITY where PRODUCT_ID=" + product_id + "  and VENDOR_ID=" + VENDOR_ID + " ";
-				//		myCommand = new SqlCommand(strnewrecord, myConnection, transaction);
-				//		myCommand.Parameters.AddWithValue("@QUANTITY", totalqty);
-				//		myCommand.ExecuteNonQuery();
-
+						strnewrecord = "";
+						strnewrecord = @"insert into purchasedetails (purchase_id,branch_id,vendor_id,product_id,bill_date,grn_date,cost_price,sailing_price,mrp,quantity,salereturn_id) 
+                                values (0,@branch_id,0,@product_id,@bill_date,@grn_date,0,0,@mrp,@quantity,@salereturn_id)";
+						myCommand = new SqlCommand(strnewrecord, myConnection, transaction);
+						myCommand.Parameters.AddWithValue("@branch_id", dt.Rows[0]["branch_id"].ToString());
+						myCommand.Parameters.AddWithValue("@product_id", dt.Rows[0]["product_id"].ToString());
+						myCommand.Parameters.AddWithValue("@bill_date", myBaseClass.getdate(TextBox5.Text));
+						myCommand.Parameters.AddWithValue("@grn_date", myBaseClass.getdate(TextBox5.Text));
+						myCommand.Parameters.AddWithValue("@quantity", TextBox3.Text);
+						myCommand.Parameters.AddWithValue("@salereturn_id", returnId);
+						myCommand.Parameters.AddWithValue("@mrp", dt.Rows[0]["rate"].ToString());
+						myCommand.ExecuteNonQuery();
 
 						transaction.Commit();
 						myConnection.Close();
-
-						//Edokan Stock Update
-
-						//strnewrecord = "";
-						//strnewrecord = strnewrecord + "select t1.code as product_code, ";
-						//strnewrecord = strnewrecord + "(case when (select sum(t2.quantity) from openingstocks t2 where t2.product_id=t1.id) is null then 0 else (select t2.quantity from openingstocks t2 where t2.product_id=t1.id) end)";
-						//strnewrecord = strnewrecord + "+";
-						//strnewrecord = strnewrecord + "(";
-						//strnewrecord = strnewrecord + "(case when (select sum(t3.quantity) from purchasedetails t3 where t3.product_id=t1.id) is null then 0 else (select sum(t3.quantity) from purchasedetails t3 where t3.product_id=t1.id) end)";
-						//strnewrecord = strnewrecord + "-";
-						//strnewrecord = strnewrecord + "(case when (select sum(t4.quantity) from saledetails t4 where t4.product_id=t1.id) is null then 0 else (select sum(t4.quantity) from saledetails t4 where t4.product_id=t1.id) end)";
-						//strnewrecord = strnewrecord + ")";
-						//strnewrecord = strnewrecord + " as quantity";
-						//strnewrecord = strnewrecord + " from products t1 where t1.id='" + dt.Rows[0]["product_id"].ToString() + "'";
-
-						//UpdateEdocanStock(dbConnection.GetColumnValWithoutParameter(strnewrecord, "product_code"), dbConnection.GetColumnValWithoutParameter(strnewrecord, "quantity"));
 
 						count = 1;
 					}
@@ -234,7 +353,8 @@ namespace ERP
 					{
 						new SqlParameter("@S_INV_NO", SqlDbType.NVarChar, 20) { Value = TextBox6.Text },
 					};
-			strnewrecord = "select t2.s_inv_no,t3.PART_NO as PART_NO,t1.quantity,t1.rate,convert(varchar,t1.bill_date,103) as bill_date from saledetails t1 join sales t2 on t1.sale_id=t2.id join products t3 on t1.product_id=t3.id where t2.S_INV_NO=@S_INV_NO";
+			//strnewrecord = "select t2.s_inv_no,t3.PART_NO as PART_NO,t1.quantity,t1.rate,convert(varchar,t1.bill_date,103) as bill_date from saledetails t1 join sales t2 on t1.sale_id=t2.id join products t3 on t1.product_id=t3.id where t2.S_INV_NO=@S_INV_NO";
+			strnewrecord = "select t2.s_inv_no,t3.PART_NO as PART_NO,(case when (select S_INV_NO from SALERETURNS t4 where t4.S_INV_NO=t2.S_INV_NO and t4.PRODUCT_CODE=t3.PART_NO and t1.rate=t4.rate) is null then t1.QUANTITY else (select (t1.QUANTITY-t4.QUANTITY) as Quantity from SALERETURNS t4 where t4.S_INV_NO=t2.S_INV_NO and t4.PRODUCT_CODE=t3.PART_NO and t1.rate=t4.rate)end) as quantity, t1.rate,convert(varchar,t1.bill_date,103) as bill_date from saledetails t1 join sales t2 on t1.sale_id=t2.id join products t3 on t1.product_id=t3.id where t2.S_INV_NO=@S_INV_NO";
 			myBaseClass.PopulateGrid(dbConnection.GetDataSetWithParameter(strnewrecord, sp4), GridView1);
 		}
 

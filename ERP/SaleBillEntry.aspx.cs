@@ -1452,22 +1452,31 @@ namespace ERP
 
                 string PMRP = TextBox3.Text;
                 string txtpart = txtPartNo.Text;
+                string partNumber = txtpart.Split(' ')[0];
 
-				// Assuming the format is always (numeric value)
-				int startIndex = txtpart.LastIndexOf('(') + 1;
+                string costingprice = dbConnection.GetColumnValWithoutParameter("select t1.COST_PRICE from purchasedetails t1  join products t2 on t1.product_id=t2.id where t2.PART_NO='"+ partNumber + "'", "COST_PRICE");
+
+                // Assuming the format is always (numeric value)
+                int startIndex = txtpart.LastIndexOf('(') + 1;
 				int endIndex = txtpart.LastIndexOf('.') - startIndex;
 
 				string MRP = txtpart.Substring(startIndex, endIndex).Trim();
 
-				// Now, 'extractedValue' should contain "3650"
+                // Now, 'extractedValue' should contain "3650"
+                if (Convert.ToDouble(costingprice) > Convert.ToDouble(PMRP))
+                {
+                    var alertScript = "alert('This Parts Costing Rate is high, please Increase Rate...')";
+                    ScriptManager.RegisterStartupScript(this.Page, this.GetType(), "Key", alertScript, true);
+                    return;
+                }
 
 
-				if (Convert.ToDouble(MRP) > Convert.ToDouble(PMRP))
-				{
-					var alertScript = "alert('This Parts Purchase Rate is high, please Increase Rate...')";
-					ScriptManager.RegisterStartupScript(this.Page, this.GetType(), "Key", alertScript, true);
-					return;
-				}
+				//if (Convert.ToDouble(MRP) < Convert.ToDouble(PMRP))
+				//{
+				//	var alertScript = "alert('This Parts Purchase Rate is high, please Increase Rate...')";
+				//	ScriptManager.RegisterStartupScript(this.Page, this.GetType(), "Key", alertScript, true);
+				//	return;
+				//}
 
 				SqlParameter[] spt2_2 =
                     {
@@ -1531,7 +1540,7 @@ namespace ERP
 							// Now, 'extractedValue' should contain "3650"
 
 
-							if (Convert.ToDouble(MRPGrid) > Convert.ToDouble(MRPprice))
+							if (Convert.ToDouble(costingprice) > Convert.ToDouble(MRPprice))
                             {
 								var alertScript = "alert('This Parts Purchase Rate is high, please Increase Rate...')";
 								ScriptManager.RegisterStartupScript(this.Page, this.GetType(), "Key", alertScript, true);
