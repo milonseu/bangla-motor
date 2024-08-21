@@ -375,7 +375,7 @@ namespace ERP
             DataTable dtZahid = dbConnection.GetDataTableWithoutParameter("select name,address,contact_no,vat_reg_no,license_no,website,email,note1 from companysetup");
 
             strnewrecord = "";
-            strnewrecord = "select t2.id as customer_id,t1.id as sale_id,t2.cont_no,t2.name as customer_name,t2.address,t2.email_id, t1.s_inv_no,'R-' + t6.R_S_INV_NO as ReturnInvoice,convert(varchar,t1.bill_date,103) as bill_date,t6.RETURN_DATE as ReturnInvoiceDate,t4.name as sr_name,t4.contact_no as sr_contact_no,t5.name as branch_name from sales t1 join customers t2 on t1.customer_id=t2.id left join sr t4 on t1.sr_id=t4.id join branches t5 on t1.branch_id=t5.id join SALERETURNS t6 on t1.ID=t6.SALE_ID join PRODUCTS t7 on t6.PRODUCT_ID=t7.ID where t6.R_S_INV_NO='" + R_invoice + "' ";
+            strnewrecord = "select t2.id as customer_id,t1.id as sale_id,t2.cont_no,t2.name as customer_name,t2.address,t2.email_id, t1.s_inv_no,'R-' + t6.R_S_INV_NO as ReturnInvoice,convert(varchar,t1.bill_date,103) as bill_date,convert(varchar,t6.RETURN_DATE,103) as ReturnInvoiceDate,t4.name as sr_name,t4.contact_no as sr_contact_no,t5.name as branch_name from sales t1 join customers t2 on t1.customer_id=t2.id left join sr t4 on t1.sr_id=t4.id join branches t5 on t1.branch_id=t5.id join SALERETURNS t6 on t1.ID=t6.SALE_ID join PRODUCTS t7 on t6.PRODUCT_ID=t7.ID where t6.R_S_INV_NO='" + R_invoice + "' ";
 
             DataSet myDadaSet = dbConnection.GetDataSetWithoutParameter(strnewrecord);
 
