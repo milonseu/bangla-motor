@@ -1569,6 +1569,7 @@
     <Content Include="ReturnStockView.aspx" />
     <Content Include="SaleBillEdit.aspx" />
     <Content Include="SaleBillEntry.aspx" />
+    <Content Include="ReturnSaleBillView.aspx" />
     <Content Include="SaleBillView.aspx" />
     <Content Include="SaleProfitLossStatement.aspx" />
     <Content Include="SaleReport.aspx" />
@@ -1993,6 +1994,12 @@
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
+    <Compile Include="CrystalReports\ReturnSaleInvoice.cs">
+      <DependentUpon>ReturnSaleInvoice.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
     <Compile Include="CrystalReports\SaleInvoiceNone.cs">
       <DependentUpon>SaleInvoiceNone.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
@@ -2306,6 +2313,13 @@
     <Compile Include="SaleBillEntry.aspx.designer.cs">
       <DependentUpon>SaleBillEntry.aspx</DependentUpon>
     </Compile>
+    <Compile Include="ReturnSaleBillView.aspx.cs">
+      <DependentUpon>ReturnSaleBillView.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ReturnSaleBillView.aspx.designer.cs">
+      <DependentUpon>ReturnSaleBillView.aspx</DependentUpon>
+    </Compile>
     <Compile Include="SaleBillView.aspx.cs">
       <DependentUpon>SaleBillView.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2584,6 +2598,10 @@
     <EmbeddedResource Include="CrystalReports\ReturnInReport.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>ReturnInReport.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CrystalReports\ReturnSaleInvoice.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>ReturnSaleInvoice.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Include="CrystalReports\SaleInvoiceNone.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>

@@ -250,7 +250,17 @@ namespace ERP
 				return;
 			}
 
-			SqlParameter[] spb2_3 =
+            string R_S_INV_NO = dbConnection.GetColumnVal("select max(R_S_INV_NO) as R_S_INV_NO from SALERETURNS ", "R_S_INV_NO");
+            if (R_S_INV_NO == "")
+            {
+                R_S_INV_NO = Convert.ToDateTime(myBaseClass.getdate(TextBox5.Text)).ToString("yy") + Convert.ToDateTime(myBaseClass.getdate(TextBox5.Text)).ToString("MM") + "000001";
+            }
+            else
+            {
+                R_S_INV_NO = (Int64.Parse(R_S_INV_NO) + 1).ToString();
+            }
+
+            SqlParameter[] spb2_3 =
 				{
 					new SqlParameter("@sale_id", SqlDbType.BigInt) { Value = sale_id },
 					new SqlParameter("@product_id", SqlDbType.BigInt) { Value = product_id },
@@ -273,8 +283,8 @@ namespace ERP
 					try
 					{
 						strnewrecord = "";
-						strnewrecord = @"insert into salereturns (branch_id,sale_id,s_inv_no,product_id,product_code,quantity,rate,mobile_no,customer_id,return_date,user_id,UNIT_PRICE) 
-                                values (@branch_id,@sale_id,@s_inv_no,@product_id,@product_code,@quantity,@rate,@mobile_no,@customer_id,@return_date,@user_id,@UNIT_PRICE);SELECT CAST(scope_identity() AS bigint)";
+						strnewrecord = @"insert into salereturns (branch_id,sale_id,s_inv_no,product_id,product_code,quantity,rate,mobile_no,customer_id,return_date,user_id,UNIT_PRICE,R_S_INV_NO) 
+                                values (@branch_id,@sale_id,@s_inv_no,@product_id,@product_code,@quantity,@rate,@mobile_no,@customer_id,@return_date,@user_id,@UNIT_PRICE,@R_S_INV_NO);SELECT CAST(scope_identity() AS bigint)";
 						SqlCommand myCommand = new SqlCommand(strnewrecord, myConnection, transaction);
 						myCommand.Parameters.AddWithValue("@branch_id", dt.Rows[0]["branch_id"].ToString());
 						myCommand.Parameters.AddWithValue("@sale_id", dt.Rows[0]["sale_id"].ToString());
@@ -288,6 +298,7 @@ namespace ERP
 						myCommand.Parameters.AddWithValue("@return_date", myBaseClass.getdate(TextBox5.Text));
 						myCommand.Parameters.AddWithValue("@user_id", Request.Cookies["uid"].Value);
                         myCommand.Parameters.AddWithValue("@UNIT_PRICE", TextBox7.Text);
+                        myCommand.Parameters.AddWithValue("@R_S_INV_NO", R_S_INV_NO.ToString());
                         returnId = (long)myCommand.ExecuteScalar();
 
 						strnewrecord = "";
@@ -354,8 +365,9 @@ namespace ERP
 						new SqlParameter("@S_INV_NO", SqlDbType.NVarChar, 20) { Value = TextBox6.Text },
 					};
 			//strnewrecord = "select t2.s_inv_no,t3.PART_NO as PART_NO,t1.quantity,t1.rate,convert(varchar,t1.bill_date,103) as bill_date from saledetails t1 join sales t2 on t1.sale_id=t2.id join products t3 on t1.product_id=t3.id where t2.S_INV_NO=@S_INV_NO";
-			strnewrecord = "select t2.s_inv_no,t3.PART_NO as PART_NO,(case when (select S_INV_NO from SALERETURNS t4 where t4.S_INV_NO=t2.S_INV_NO and t4.PRODUCT_CODE=t3.PART_NO and t1.rate=t4.rate) is null then t1.QUANTITY else (select (t1.QUANTITY-t4.QUANTITY) as Quantity from SALERETURNS t4 where t4.S_INV_NO=t2.S_INV_NO and t4.PRODUCT_CODE=t3.PART_NO and t1.rate=t4.rate)end) as quantity, t1.rate,convert(varchar,t1.bill_date,103) as bill_date from saledetails t1 join sales t2 on t1.sale_id=t2.id join products t3 on t1.product_id=t3.id where t2.S_INV_NO=@S_INV_NO";
-			myBaseClass.PopulateGrid(dbConnection.GetDataSetWithParameter(strnewrecord, sp4), GridView1);
+			//strnewrecord = "select t2.s_inv_no,t3.PART_NO as PART_NO,(case when (select S_INV_NO from SALERETURNS t4 where t4.S_INV_NO=t2.S_INV_NO and t4.PRODUCT_CODE=t3.PART_NO and t1.rate=t4.rate) is null then t1.QUANTITY else (select (t1.QUANTITY-t4.QUANTITY) as Quantity from SALERETURNS t4 where t4.S_INV_NO=t2.S_INV_NO and t4.PRODUCT_CODE=t3.PART_NO and t1.rate=t4.rate)end) as quantity, t1.rate,convert(varchar,t1.bill_date,103) as bill_date from saledetails t1 join sales t2 on t1.sale_id=t2.id join products t3 on t1.product_id=t3.id where t2.S_INV_NO=@S_INV_NO";
+            strnewrecord = "SELECT  t2.s_inv_no, t3.PART_NO as PART_NO, (CASE WHEN (SELECT COUNT(*) FROM SALERETURNS t4 WHERE t4.S_INV_NO = t2.S_INV_NO AND t4.PRODUCT_CODE = t3.PART_NO AND t1.rate = t4.rate) = 0 THEN t1.QUANTITY ELSE (t1.QUANTITY - (SELECT SUM(t4.QUANTITY) FROM SALERETURNS t4 WHERE t4.S_INV_NO = t2.S_INV_NO AND t4.PRODUCT_CODE = t3.PART_NO AND t1.rate = t4.rate))END) AS quantity, t1.rate, CONVERT(varchar, t1.bill_date, 103) AS bill_date FROM saledetails t1 JOIN sales t2 ON t1.sale_id = t2.id JOIN products t3 ON t1.product_id = t3.id WHERE t2.S_INV_NO = @S_INV_NO ";
+            myBaseClass.PopulateGrid(dbConnection.GetDataSetWithParameter(strnewrecord, sp4), GridView1);
 		}
 
 		protected void GridView1_PreRender(object sender, EventArgs e)
