@@ -233,7 +233,7 @@ namespace ERP
         {
             if (Button4.Text == "Edit")
             {
-                Button4.Text = "Add";
+                //Button4.Text = "Add";
                 DataTable dt = ViewState["dt"] as DataTable;
                 dt.Rows.RemoveAt(int.Parse(TextBox16.Text));
                 ViewState["dt"] = dt;
@@ -327,19 +327,25 @@ namespace ERP
             }
         }
         protected void GridView1_RowDataBound(object sender, GridViewRowEventArgs e)
-        {
+        { 
             if (e.Row.RowType == DataControlRowType.Header)
             {
                 e.Row.Cells[e.Row.Cells.Count - 1].Visible = false;
             }
             if (e.Row.RowType == DataControlRowType.DataRow)
             {
+                
+
                 e.Row.Cells[1].Text = (e.Row.RowIndex + 1).ToString();
                 e.Row.Cells[e.Row.Cells.Count - 1].Visible = false;
                 e.Row.Cells[e.Row.Cells.Count - 2].CssClass = "text-center";
 
+                
+
                 totalQuantity = totalQuantity + Convert.ToDouble(e.Row.Cells[6].Text);
                 totalPrice = totalPrice + Convert.ToDouble(e.Row.Cells[7].Text);
+
+
             }
             if (e.Row.RowType == DataControlRowType.Footer)
             {
