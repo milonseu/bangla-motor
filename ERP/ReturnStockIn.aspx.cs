@@ -238,7 +238,7 @@ namespace ERP
 
 			SqlParameter[] spb2_2 =
 				{
-					new SqlParameter("@PART_NO", SqlDbType.NVarChar, 20) { Value = TextBox2.Text },
+					new SqlParameter("@PART_NO", SqlDbType.NVarChar, 40) { Value = TextBox2.Text },
 				};
 			strnewrecord = "";
 			strnewrecord = "select id from products where PART_NO=@PART_NO";
@@ -298,7 +298,7 @@ namespace ERP
 						myCommand.Parameters.AddWithValue("@return_date", myBaseClass.getdate(TextBox5.Text));
 						myCommand.Parameters.AddWithValue("@user_id", Request.Cookies["uid"].Value);
                         myCommand.Parameters.AddWithValue("@UNIT_PRICE", TextBox7.Text);
-                        myCommand.Parameters.AddWithValue("@R_S_INV_NO", R_S_INV_NO.ToString());
+                        myCommand.Parameters.AddWithValue("@R_S_INV_NO", R_S_INV_NO);
                         returnId = (long)myCommand.ExecuteScalar();
 
 						strnewrecord = "";
