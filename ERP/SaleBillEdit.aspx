@@ -31,7 +31,7 @@
                             <asp:Label ID="Label1" runat="server" Text="Customer Search :"></asp:Label>
                             <asp:TextBox ID="txtSearch" runat="server" CssClass="form-control form-control-sm" 	onKeyDown="javascript: txtSearch();"></asp:TextBox>
                             <asp:HiddenField ID="hfCustomerId" runat="server" />
-                            <asp:Button ID="Button6" runat="server" OnClick="Button6_Click" style="display:none" Text="Button" />
+                            <asp:Button ID="Button6" runat="server" OnClick="Button6_Click" CssClass="form-control btn btn-primary btn1" Text="Search" />
                         </div>
                     </div>
                     <div class="col-md-2">
