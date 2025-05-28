@@ -101,8 +101,10 @@ namespace ERP
 						DataTable dt2 = dbConnection.GetDataTableWithoutParameter("select id,p_inv_no,vendor_id,fyear_id,branch_id,bill_no,convert(varchar,bill_date,103) as bill_date,convert(varchar,grn_date,103) as grn_date,cast(bill_amount as decimal(16,2)) as bill_amount,cast(vat as decimal(16,2)) as vat,cast(gross_amount as decimal(16,2)) as gross_amount from purchases where P_INV_NO='" + id + "'");
 
 						Label21.Text = "Purchase Invoice No.: " + dt2.Rows[0]["p_inv_no"].ToString();
+                        Label200.Text = dt2.Rows[0]["p_inv_no"].ToString();
 
-						if (dt2.Rows.Count > 0)
+
+                        if (dt2.Rows.Count > 0)
 						{
 							for (int i = 0; i < DropDownList1.Items.Count; i++)
 							{
@@ -435,6 +437,13 @@ namespace ERP
         //Submit Button
         protected void Button5_Click(object sender, EventArgs e)
         {
+
+            //    if (Label200.Text == null)
+            //{
+            //    var alertScript = "alert('Session Expired...');window.open('PurchaseBillView.aspx','_self')";
+            //    ScriptManager.RegisterStartupScript(this.Page, this.GetType(), "Key", alertScript, true);
+            //    return;
+            //}
             if (Session["edit_purchase_bill_id"] == null)
             {
                 var alertScript = "alert('Session Expired...');window.open('PurchaseBillView.aspx','_self')";
