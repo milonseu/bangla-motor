@@ -222,12 +222,21 @@ namespace ERP
 		//Submit Button
 		protected void Button2_Click(object sender, EventArgs e)
 		{
-			SqlParameter[] spb2_1 =
+
+            SqlParameter[] spb2_2 =
+                {
+                    new SqlParameter("@PART_NO", SqlDbType.NVarChar, 40) { Value = TextBox2.Text },
+                };
+            strnewrecord = "";
+            strnewrecord = "select id from products where PART_NO=@PART_NO";
+            string product_id = dbConnection.GetColumnVal(strnewrecord, "id", spb2_2);
+
+            SqlParameter[] spb2_1 =
 				{
 					new SqlParameter("@s_inv_no", SqlDbType.BigInt) { Value = TextBox1.Text },
 				};
 			strnewrecord = "";
-			strnewrecord = "select id from sales where s_inv_no=@s_inv_no";
+			strnewrecord = "SELECT t1.ID FROM SALES t1 INNER JOIN SALEDETAILS t2 ON t1.ID = t2.SALE_ID WHERE t1.S_INV_NO = @s_inv_no AND t2.PRODUCT_ID = '" + product_id + "'";
 			string sale_id = dbConnection.GetColumnVal(strnewrecord, "id", spb2_1);
 			if (sale_id == "")
 			{
@@ -236,13 +245,7 @@ namespace ERP
 				return;
 			}
 
-			SqlParameter[] spb2_2 =
-				{
-					new SqlParameter("@PART_NO", SqlDbType.NVarChar, 40) { Value = TextBox2.Text },
-				};
-			strnewrecord = "";
-			strnewrecord = "select id from products where PART_NO=@PART_NO";
-			string product_id = dbConnection.GetColumnVal(strnewrecord, "id", spb2_2);
+			
 			if (product_id == "")
 			{
 				string alertScript = "alert('Invalid product code!...');";
